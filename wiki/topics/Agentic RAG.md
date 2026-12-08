@@ -1,3 +1,8 @@
+---
+sources:
+  advanced_and_agentic_rag.md: 58d2d0f8235a0e24b7c1336551a42b456be19c02333b2d0dd6a2763c88b494d2
+---
+
 # Agentic RAG
 
 ## 概述
@@ -7,7 +12,7 @@ Agentic RAG 把检索从“固定前置步骤”升级为“Agent 可自主决�
 ## 核心要点
 
 - **证据评估与循环**：Agent 可以先检索一次并评估结果是否充分；若证据不足，则进入下一轮检索或处理（来源：advanced_and_agentic_rag.md）。
-- **自主决策动作**：证据不足时，Agent 可拆解子问题、更换关键词，或调用 [[MCP]] 暴露的外部知识库工具再次检索（来源：advanced_and_agentic_rag.md）。
+- **自主决策动作**：证据不足时，Agent 可拆解子问题、更换关键词，或调用 [[MCP（Model Context Protocol）]] 暴露的外部知识库工具再次检索（来源：advanced_and_agentic_rag.md）。
 - **多轮编排与纠错**：可结合 [[LangGraph]] 实现多轮检索与自我纠错，使检索过程具备规划、迭代与反馈能力（来源：advanced_and_agentic_rag.md）。
 - **与进阶 RAG 的区别**：进阶 RAG 主要优化固定流水线中的检索前、检索中、检索后组件；Agentic RAG 则将检索本身转化为可规划、可迭代的 Agent 行为（来源：advanced_and_agentic_rag.md）。
 

@@ -28,8 +28,10 @@ llm-wiki/
 ├── src/
 │   └── llm_wiki/
 │       ├── __init__.py
-│       ├── engine.py           # 单文档编译与基于索引的问答引擎
-│       ├── incremental.py      # 基于哈希台账的增量扫描与词条合并引擎
+│       ├── store.py            # 配置、状态、索引与溯源公共读写
+│       ├── engine.py           # 基于索引的问答引擎
+│       ├── incremental.py      # 基于哈希台账的增量扫描与词条合并
+│       ├── lint.py             # 知识库巡检与溯源回填
 │       └── cli.py              # Typer 命令行入口
 ├── SCHEMA.md                   # Wiki 编写规范（格式、双链、溯源约束）
 ├── .wiki_state.json            # 增量编译状态台账
@@ -41,22 +43,15 @@ llm-wiki/
 
 ### 1. 环境准备与依赖安装
 
-确保本地已安装 [uv](https://docs.astral.sh/uv/)，然后初始化并同步依赖：
+确保本地已安装 [uv](https://docs.astral.sh/uv/)，在项目根目录同步依赖：
 
 ```pwsh
-# 初始化项目并指定 Python 3.12
-uv init --python 3.12
-
-# 安装核心依赖
-uv add openai python-dotenv typer rich
-
-# 同步虚拟环境
 uv sync
 ```
 
 ### 2. 配置环境变量
 
-复制 `.env.example` 为 `.env` 文件，填入 LLM API 配置（可切换为任意 OpenAI 兼容接口）：
+复制 `.env.example` 为 `.env` 文件，填入 LLM API 配置。`LLM_WIKI_HOME` 指定知识库根目录，留空时使用当前工作目录。
 
 ### 3. 放入原始资料并编译入库
 
@@ -64,10 +59,13 @@ uv sync
 
 ```pwsh
 # 编译单个原始文档
-uv run python -m llm_wiki.cli ingest raw/example.md
+uv run llm-wiki ingest raw/example.md
 
-# 批量增量编译 raw/ 目录下所有新增或修改的文档
-uv run python -c "from pathlib import Path; from llm_wiki.incremental import ingest_incremental; print(ingest_incremental(Path('raw'), Path('wiki'), Path('SCHEMA.md'), Path('.wiki_state.json')))"
+# 批量增量编译 raw/ 下所有新增或修改的文档
+uv run llm-wiki sync
+
+# 忽略哈希强制重新编译
+uv run llm-wiki sync --force
 ```
 
 ### 4. 基于 Wiki 知识库提问
@@ -75,7 +73,15 @@ uv run python -c "from pathlib import Path; from llm_wiki.incremental import ing
 系统会先检索 `wiki/index.md` 定位相关词条，再加载对应正文生成带引用来源的回答：
 
 ```pwsh
-uv run python -m llm_wiki.cli ask "LangGraph 是如何与 MCP、Agentic RAG 以及 Memory 协同工作的？"
+uv run llm-wiki ask "LangGraph 是如何与 MCP、Agentic RAG 以及 Memory 协同工作的？"
+```
+
+### 5. 知识库巡检
+
+```pwsh
+uv run llm-wiki lint
+# 从正文的来源标注回填缺失的溯源信息
+uv run llm-wiki lint --fix
 ```
 
 ## 工作原理
@@ -85,6 +91,32 @@ uv run python -m llm_wiki.cli ask "LangGraph 是如何与 MCP、Agentic RAG 以�
 2. 增量更新（Incremental Merge）：通过 `.wiki_state.json` 记录每个源文件的 SHA-256 哈希。未变更的文件直接跳过；已修改的文件在生成新要点后，与已有同名 Markdown 词条进行语义合并与去重，避免重复段落堆积。
 
 3. 两阶段问答（Index-guided Query）：先由 LLM 根据 `index.md` 选出最相关的若干词条路径，再精准加载词条正文回答问题，兼顾上下文信噪比与跨文档推理深度。
+
+## 格式化
+
+```pwsh
+# 安装提交前格式化钩子
+bash scripts/install-hooks.sh
+
+# 全量格式化：ruff 处理 Python，prettier 处理 Markdown
+bash scripts/format.sh
+
+# 仅检查 Markdown 格式
+npm run format:check
+```
+
+## 回归测试
+
+```pwsh
+uv run python -m unittest discover -s tests -v
+```
+
+## 持续集成
+
+- 工作流位于 `.github/workflows/ci.yml`，在 `master` 的 push 与 pull request 上执行检查。
+- 检查项：ruff 格式、ruff lint、prettier 格式、unittest、Wiki lint。
+- `v*` 标签通过检查后执行 `uv build`，并上传 `dist/` 构建产物。
+- 本地执行等价检查：`bash scripts/ci.sh`。
 
 ## 扩展建议
 

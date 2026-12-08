@@ -1,3 +1,8 @@
+---
+sources:
+  mcp_and_tool_calling.md: 4d7235b028dfdf6b453b1aa708f8fb474e6652421f8d4f7d5dec246438b17289
+---
+
 # MCP Host 与 Client
 
 ## 概述

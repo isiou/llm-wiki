@@ -1,3 +1,8 @@
+---
+sources:
+  advanced_and_agentic_rag.md: 58d2d0f8235a0e24b7c1336551a42b456be19c02333b2d0dd6a2763c88b494d2
+---
+
 # 重排序（Reranker）
 
 ## 概述

@@ -7,7 +7,10 @@
         "topics/查询改写（Query Rewrite）.md",
         "topics/混合检索（Hybrid Search）.md",
         "topics/重排序（Reranker）.md",
-        "topics/父子文档检索（Parent Document Retriever）.md"
+        "topics/父子文档检索（Parent Document Retriever）.md",
+        "topics/Agentic RAG.md",
+        "topics/Wiki 索引.md",
+        "topics/进阶 RAG.md"
       ]
     },
     "agent_memory_architecture.md": {
@@ -16,7 +19,11 @@
       "pages": [
         "topics/情景记忆（Episodic Memory）.md",
         "topics/语义记忆（Semantic Memory）.md",
-        "topics/程序记忆（Procedural Memory）.md"
+        "topics/程序记忆（Procedural Memory）.md",
+        "topics/Agent 记忆系统.md",
+        "topics/短期记忆.md",
+        "topics/记忆生命周期管理.md",
+        "topics/长期记忆.md"
       ]
     },
     "langchain_and_langgraph.md": {
@@ -26,7 +33,10 @@
         "topics/LCEL（LangChain Expression Language）.md",
         "entities/AgentExecutor.md",
         "topics/Human-in-the-Loop（人工介入）.md",
-        "topics/Checkpointer（状态检查点）.md"
+        "topics/Checkpointer（状态检查点）.md",
+        "entities/LangChain.md",
+        "entities/LangGraph.md",
+        "topics/有向循环图（Cyclic State Graph）.md"
       ]
     },
     "mcp_and_tool_calling.md": {
@@ -35,7 +45,10 @@
       "pages": [
         "entities/MCP Host 与 Client.md",
         "topics/MCP 传输机制.md",
-        "topics/工具接入层与工具调度层.md"
+        "topics/工具接入层与工具调度层.md",
+        "entities/MCP Server.md",
+        "topics/MCP（Model Context Protocol）.md",
+        "topics/Tool 与 Function Calling.md"
       ]
     },
     "rag_vs_wiki.md": {
@@ -43,7 +56,10 @@
       "updated_at": "2026-12-08T07:14:49.422705+00:00",
       "pages": [
         "topics/RAG 与 LLM Wiki 对比.md",
-        "topics/知识编译.md"
+        "topics/知识编译.md",
+        "topics/LLM Wiki.md",
+        "topics/Wiki 索引.md",
+        "topics/检索增强生成（RAG）.md"
       ]
     }
   }

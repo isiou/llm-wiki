@@ -1,2 +1,1 @@
-def main() -> None:
-    print("Hello from llm-wiki!")
+__all__: list[str] = []

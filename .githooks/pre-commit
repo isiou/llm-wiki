@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+py_files=()
+md_files=()
+all_files=()
+while IFS= read -r -d '' file; do
+  all_files+=("$file")
+  case "$file" in
+    *.py) py_files+=("$file") ;;
+    *.md) md_files+=("$file") ;;
+  esac
+done < <(git diff --cached --name-only --diff-filter=ACM -z)
+
+if ((${#py_files[@]})); then
+  uv run --no-sync ruff format "${py_files[@]}"
+  uv run --no-sync ruff check --fix "${py_files[@]}"
+fi
+if ((${#md_files[@]})); then
+  npx --no-install prettier --write "${md_files[@]}"
+fi
+if ((${#all_files[@]})); then
+  git add -- "${all_files[@]}"
+fi

@@ -1,3 +1,8 @@
+---
+sources:
+  langchain_and_langgraph.md: 6ef17a6ebf43d158a2e7607f6b004a4dfccddcbcf50942cc83dd9a9a942dcf86
+---
+
 # Human-in-the-Loop（人工介入）
 
 ## 概述

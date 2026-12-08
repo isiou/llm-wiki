@@ -12,5 +12,9 @@ wheels/
 # Environment variables
 .env
 
+# Tooling
+.ruff_cache/
+node_modules/
+
 # Obsidian
 .obsidian/
