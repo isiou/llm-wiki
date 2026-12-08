@@ -1,9 +1,11 @@
 # LangGraph
 
 ## 概述
+
 LangGraph 将 Agent 工作流建模为有向循环图（Cyclic State Graph），以支持循环试错、状态分支、人工审批与断点恢复（来源：langchain_and_langgraph.md）。
 
 ## 核心要点
+
 - **State（状态）**：在节点间传递并归约（Reducer）的共享数据结构，通常结合 Checkpointer 持久化到内存、SQLite 或 PostgreSQL（来源：langchain_and_langgraph.md）。
 - **Node（节点）**：执行具体逻辑的函数或子图，例如调用大模型、执行 Tool Calling、触发检索或等待人工确认（来源：langchain_and_langgraph.md）。
 - **Edge（边）**：控制流转路径，支持固定边与条件边（Conditional Edges），实现“规划 -> 执行 -> 反思 -> 重试”的闭环（来源：langchain_and_langgraph.md）。
@@ -11,6 +13,7 @@ LangGraph 将 Agent 工作流建模为有向循环图（Cyclic State Graph），
 - 其持久化与状态管理能力可与 [[Agent 记忆系统]]、[[短期记忆]]、[[长期记忆]] 及 [[记忆生命周期管理]] 等机制结合，支撑长期运行任务（来源：langchain_and_langgraph.md）。
 
 ## 关联词条
+
 - [[LangChain]]
 - [[有向循环图（Cyclic State Graph）]]
 - [[Agent 记忆系统]]
