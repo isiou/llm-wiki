@@ -21,7 +21,7 @@
 ## 格式化
 
 - Python 使用 ruff 格式化与检查，配置位于 `pyproject.toml`。
-- Markdown 使用 prettier 格式化，配置位于 `.prettierrc.json`。
+- Markdown 使用 prettier 格式化，配置位于 `prettier.config.mjs`。
 - 所有文件换行符统一为 LF，由 `.gitattributes` 与 `.editorconfig` 约束。
 - 提交前执行 `bash scripts/install-hooks.sh` 安装钩子，钩子位于 `.githooks/pre-commit`。
 - 全量格式化执行 `bash scripts/format.sh`。
