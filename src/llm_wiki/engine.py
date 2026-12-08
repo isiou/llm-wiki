@@ -181,7 +181,7 @@ def ask_wiki(question: str, wiki_dir: Path) -> str:
 
     问题：{question}
     """
-    
+
     ans_resp = client.chat.completions.create(
         model=model,
         temperature=0.2,

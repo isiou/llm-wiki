@@ -1,0 +1,50 @@
+{
+  "files": {
+    "advanced_and_agentic_rag.md": {
+      "sha256": "58d2d0f8235a0e24b7c1336551a42b456be19c02333b2d0dd6a2763c88b494d2",
+      "updated_at": "2026-12-08T07:13:41.510507+00:00",
+      "pages": [
+        "topics/查询改写（Query Rewrite）.md",
+        "topics/混合检索（Hybrid Search）.md",
+        "topics/重排序（Reranker）.md",
+        "topics/父子文档检索（Parent Document Retriever）.md"
+      ]
+    },
+    "agent_memory_architecture.md": {
+      "sha256": "adb124f064dbe074418c0e61ecbf38286434dc49190a8399e1daf8fd359137e9",
+      "updated_at": "2026-12-08T07:13:53.949456+00:00",
+      "pages": [
+        "topics/情景记忆（Episodic Memory）.md",
+        "topics/语义记忆（Semantic Memory）.md",
+        "topics/程序记忆（Procedural Memory）.md"
+      ]
+    },
+    "langchain_and_langgraph.md": {
+      "sha256": "6ef17a6ebf43d158a2e7607f6b004a4dfccddcbcf50942cc83dd9a9a942dcf86",
+      "updated_at": "2026-12-08T07:14:09.565991+00:00",
+      "pages": [
+        "topics/LCEL（LangChain Expression Language）.md",
+        "entities/AgentExecutor.md",
+        "topics/Human-in-the-Loop（人工介入）.md",
+        "topics/Checkpointer（状态检查点）.md"
+      ]
+    },
+    "mcp_and_tool_calling.md": {
+      "sha256": "4d7235b028dfdf6b453b1aa708f8fb474e6652421f8d4f7d5dec246438b17289",
+      "updated_at": "2026-12-08T07:14:22.067251+00:00",
+      "pages": [
+        "entities/MCP Host 与 Client.md",
+        "topics/MCP 传输机制.md",
+        "topics/工具接入层与工具调度层.md"
+      ]
+    },
+    "rag_vs_wiki.md": {
+      "sha256": "9565a3d210716080a1484847af649e53772e1438ecf2943b92f9612c3c1e44c1",
+      "updated_at": "2026-12-08T07:14:49.422705+00:00",
+      "pages": [
+        "topics/RAG 与 LLM Wiki 对比.md",
+        "topics/知识编译.md"
+      ]
+    }
+  }
+}

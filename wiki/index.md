@@ -1,5 +1,33 @@
 # LLM Wiki 词条总索引
 
+- [Agent 记忆系统](topics/Agent 记忆系统.md)：为 Agent 提供跨轮次、跨会话状态保持的短期与长期记忆架构，解决无记忆导致的用户偏好与任务进展丢失问题。
+- [AgentExecutor](entities/AgentExecutor.md)：LangChain 早期的基础 Agent 运行时，驱动模型在“思考—调用工具—回填结果”的循环中迭代直至产出最终答案。
+- [Agentic RAG](topics/Agentic RAG.md)：将检索升级为 Agent 可自主决策的工具与循环动作，支持证据评估、问题拆解、换词检索、外部工具调用与多轮纠错。
+- [Checkpointer（状态检查点）](topics/Checkpointer（状态检查点）.md)：LangGraph 中把图状态按会话持久化到内存、SQLite 或 PostgreSQL 的组件，支撑断点恢复、人工介入与时间旅行回放。
+- [Human-in-the-Loop（人工介入）](topics/Human-in-the-Loop（人工介入）.md)：在 Agent 工作流的指定节点暂停执行、等待人工确认或修正后再继续的机制，用于高风险操作审批与结果校正。
+- [LCEL（LangChain Expression Language）](topics/LCEL（LangChain Expression Language）.md)：LangChain 早期的声明式链式编排语言，用统一 Runnable 接口把 Prompt、模型、解析器等组件串成线性或预设步骤的流水线。
 - [LLM Wiki](topics/LLM Wiki.md)：将原始资料一次性或增量编译为结构化 Markdown 页面，提前建立概念链接与汇总索引。
-- [Wiki 索引](topics/Wiki 索引.md)：知识库总索引（wiki/index.md），列出全部词条路径与一句话摘要。
+- [LangChain](entities/LangChain.md)：早期 AI Agent 编排框架，提供 LCEL 链式编排与基础 AgentExecutor，适合线性或预设步骤任务。
+- [LangGraph](entities/LangGraph.md)：以有向循环图建模 Agent 工作流，支持状态、条件边、持久化与断点恢复。
+- [MCP Host 与 Client](entities/MCP Host 与 Client.md)：MCP 架构中承载模型与对话流程的应用侧角色，负责发现并连接 MCP Server、汇聚其暴露的工具与资源。
+- [MCP Server](entities/MCP Server.md)：MCP 架构中暴露 Tools、Resources、Prompts 三类能力的服务端组件。
+- [MCP 传输机制](topics/MCP 传输机制.md)：MCP 客户端与服务端之间的连接方式，支持本地进程通信 stdio 与远程流式传输（如 Streamable HTTP），用于隔离权限与统一管理外部工具。
+- [MCP（Model Context Protocol）](topics/MCP（Model Context Protocol）.md)：面向 AI 客户端的标准化客户端-服务端连接协议，将工具与资源接入从单应用硬编码中解耦。
+- [RAG 与 LLM Wiki 对比](topics/RAG 与 LLM Wiki 对比.md)：对比“提问时动态检索原始切片”与“预先编译为结构化页面”两种知识供给路径在接入成本、跨文档关联与可追溯性上的取舍。
+- [Tool 与 Function Calling](topics/Tool 与 Function Calling.md)：大模型依据 JSON Schema 决定是否调用工具并输出结构化参数，由宿主应用执行后回传结果的基础能力。
+- [Wiki 索引](topics/Wiki 索引.md)：知识库总索引，列出全部词条路径与一句话摘要，本次已补入 RAG 与 LLM Wiki 对比、知识编译两个词条。
+- [工具接入层与工具调度层](topics/工具接入层与工具调度层.md)：把 Agent 的工具能力拆为标准化接入层（MCP）与对话循环内的调度层（Function Calling 与 LangGraph 等编排框架）两个分工明确的层次。
+- [情景记忆（Episodic Memory）](topics/情景记忆（Episodic Memory）.md)：长期记忆中记录过往交互事件、任务执行轨迹与经验教训的一层，为 Agent 提供可复盘的具体经历而非抽象事实。
+- [有向循环图（Cyclic State Graph）](topics/有向循环图（Cyclic State Graph）.md)：以 State、Node、Edge 构成可循环工作流，支持分支、重试和人工介入。
+- [查询改写（Query Rewrite）](topics/查询改写（Query Rewrite）.md)：检索前阶段的查询优化手段，将口语化、含指代或术语不一致的原始问题改写为更易被检索命中的查询，并可扩展为多查询以提升召回。
 - [检索增强生成（RAG）](topics/检索增强生成（RAG）.md)：传统 RAG 在每次提问时动态检索原始切片，接入快但跨文档关联弱、需重复理解碎片。
+- [混合检索（Hybrid Search）](topics/混合检索（Hybrid Search）.md)：检索中阶段同时使用 BM25 关键词检索与稠密向量检索并融合结果，以关键词精确匹配弥补向量检索在专有名词、编号与术语上的召回缺失。
+- [父子文档检索（Parent Document Retriever）](topics/父子文档检索（Parent Document Retriever）.md)：以小块做向量匹配以保证检索精度、再回溯返回其所属父块以补全上下文的检索策略，用于解决切片粒度在召回与语境完整性之间的冲突。
+- [知识编译](topics/知识编译.md)：在提问发生之前，将原始资料一次性或增量转化为结构化 Markdown 页面，并提前建立概念链接与汇总索引的知识组织过程。
+- [短期记忆](topics/短期记忆.md)：Agent 在当前会话或单次任务中的工作记忆，承载上下文窗口、推理步骤与工具结果，并需压缩以防溢出。
+- [程序记忆（Procedural Memory）](topics/程序记忆（Procedural Memory）.md)：长期记忆中保存可复用工作流规则、偏好配置与工具使用习惯的一层，回答 Agent“该怎么做”而非“发生过什么”或“事实是什么”。
+- [记忆生命周期管理](topics/记忆生命周期管理.md)：围绕记忆的写入时机、去重合并、遗忘过期与低延迟检索四个核心问题的治理机制。
+- [语义记忆（Semantic Memory）](topics/语义记忆（Semantic Memory）.md)：长期记忆中沉淀稳定事实、领域概念与结构化知识的一层，常以向量库或 Markdown 知识库承载，供 Agent 跨会话检索复用。
+- [进阶 RAG](topics/进阶 RAG.md)：在传统 RAG 流水线基础上，通过检索前、检索中、检索后三阶段优化提升召回、精排与上下文质量。
+- [重排序（Reranker）](topics/重排序（Reranker）.md)：检索中阶段对初检候选集进行二次精排的模型，通过逐对相关性打分把真正相关的切片顶到前列，以额外延迟换取上下文精度。
+- [长期记忆](topics/长期记忆.md)：Agent 跨会话持久保存的知识与状态，包含情景记忆、语义记忆与程序记忆三层。
